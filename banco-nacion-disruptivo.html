@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BN · Banco de la Nación | Experiencia Disruptiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05070f;
+    --surface: rgba(15, 20, 40, 0.75);
+    --glass: rgba(255, 255, 255, 0.04);
+    --border: rgba(0, 255, 255, 0.18);
+    --cyan: #00f5ff;
+    --magenta: #ff00aa;
+    --gold: #ffd700;
+    --text: #e8f0ff;
+    --muted: #8a9bb8;
+    --success: #00ff9d;
+    --danger: #ff3b6b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Animated background */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -2;
+  }
+  .bg-glow {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .glow-1 { top: -200px; left: -100px; background: var(--cyan); }
+  .glow-2 { bottom: -150px; right: -100px; background: var(--magenta); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(5, 7, 15, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--cyan), #0088ff);
+    color: #000 !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 1.5rem 4rem;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    max-width: 900px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), #0088ff);
+    color: #000;
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0, 245, 255, 0.5); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto 5rem;
+    padding: 0 1.5rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(12px);
+  }
+  .stat-card .num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .stat-card .label { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+  /* SECTIONS */
+  section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+
+  /* CARDS GRID */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.8rem;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s;
+  }
+  .card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 245, 255, 0.12);
+  }
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0,245,255,0.2), rgba(255,0,170,0.15));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 0.6rem; }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* SERVICES TABS */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .tab {
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .tab.active, .tab:hover {
+    background: rgba(0, 245, 255, 0.12);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* AGENCY LOCATOR */
+  .locator {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+  }
+  .search-bar {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .search-bar input, .search-bar select {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.85rem 1.2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .search-bar input:focus, .search-bar select:focus {
+    outline: none;
+    border-color: var(--cyan);
+  }
+  .agency-list {
+    max-height: 420px;
+    overflow-y: auto;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .agency-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 1.2rem;
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .agency-item:hover { border-color: var(--cyan); }
+  .agency-item h4 { font-size: 1rem; margin-bottom: 0.2rem; }
+  .agency-item p { font-size: 0.85rem; color: var(--muted); }
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(0, 255, 157, 0.15);
+    color: var(--success);
+    white-space: nowrap;
+  }
+
+  /* CHATBOT */
+  .chat-toggle {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--magenta));
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0, 245, 255, 0.4);
+    z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    transition: transform 0.2s;
+  }
+  .chat-toggle:hover { transform: scale(1.08); }
+  .chat-window {
+    position: fixed;
+    bottom: 106px;
+    right: 28px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 560px;
+    max-height: calc(100vh - 140px);
+    background: rgba(10, 14, 28, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    backdrop-filter: blur(24px);
+    display: flex;
+    flex-direction: column;
+    z-index: 199;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+  .chat-header {
+    padding: 1.1rem 1.3rem;
+    background: linear-gradient(90deg, rgba(0,245,255,0.15), rgba(255,0,170,0.1));
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chat-header h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .chat-status {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 8px var(--success);
+  }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .msg {
+    max-width: 85%;
+    padding: 0.85rem 1.1rem;
+    border-radius: 16px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .msg.bot {
+    background: rgba(0, 245, 255, 0.1);
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg.user {
+    background: linear-gradient(135deg, rgba(255,0,170,0.25), rgba(0,136,255,0.2));
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .msg.system {
+    align-self: center;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .quick-btn {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+    color: var(--cyan);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quick-btn:hover { background: rgba(0,245,255,0.15); }
+  .chat-input-area {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.6rem;
+  }
+  .chat-input-area input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.35);
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .chat-input-area input:focus { outline: none; border-color: var(--cyan); }
+  .chat-send {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--cyan), #0088ff);
+    color: #000;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  /* HUMAN ADVISOR MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal {
+    background: #0c1222;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 440px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  .modal h3 { font-family: 'Orbitron', sans-serif; margin-bottom: 0.5rem; }
+  .modal p { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .modal input, .modal textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+    color: var(--text);
+    font-family: inherit;
+  }
+  .modal textarea { min-height: 90px; resize: vertical; }
+  .modal-actions { display: flex; gap: 0.8rem; justify-content: flex-end; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer a { color: var(--cyan); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .chat-window { right: 12px; bottom: 90px; width: calc(100vw - 24px); }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">BN · NACIÓN</div>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#canales">Canales</a></li>
+      <li><a href="#agencias">Agencias</a></li>
+      <li><a href="#institucional">Institucional</a></li>
+    </ul>
+    <a href="#chat" class="nav-cta" onclick="openChat(); return false;">Hablar con BN-AI</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">
+      <span class="chat-status"></span>
+      Banco del Estado Peruano · 60 años
+    </div>
+    <h1>El banco de <span>todos los peruanos</span>, reinventado</h1>
+    <p>
+      Más de 550 agencias, 1.100 cajeros y 11.000 agentes corresponsales.
+      Presente en el 94 % del territorio nacional. Inclusión financiera real.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="openChat()">💬 Hablar con el asistente</button>
+      <a href="#agencias" class="btn btn-ghost">📍 Ubicar agencia</a>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="num">550+</div>
+      <div class="label">Agencias a nivel nacional</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">1.100</div>
+      <div class="label">Cajeros automáticos</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">11.000</div>
+      <div class="label">Agentes corresponsales</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">94%</div>
+      <div class="label">Cobertura de distritos</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">70%</div>
+      <div class="label">Operaciones por App</div>
+    </div>
+  </div>
+
+  <!-- INSTITUCIONAL -->
+  <section id="institucional">
+    <h2 class="section-title">¿Qué es el Banco de la Nación?</h2>
+    <p class="section-sub">
+      Empresa del Estado adscrita al Ministerio de Economía y Finanzas. Opera con autonomía económica, financiera y administrativa.
+    </p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3>Rol principal</h3>
+        <p>Administra por delegación las subcuentas del Tesoro Público y proporciona servicios bancarios al Gobierno Central para la administración de fondos públicos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>Inclusión financiera</h3>
+        <p>Única oferta bancaria en más de 350 distritos. Llega a zonas remotas con PIAS (plataformas itinerantes fluviales y aéreas) y agentes corresponsales.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Transformación digital</h3>
+        <p>El 70 % de las operaciones se realizan por la App BN. El 89 % de lo que antes era solo ventanilla ahora se atiende por canales alternos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <h2 class="section-title">Productos y Servicios</h2>
+    <p class="section-sub">Todo lo que el BN ofrece a personas, trabajadores públicos, pensionistas y entidades del Estado.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="personas">Personas</button>
+      <button class="tab" data-tab="creditos">Créditos</button>
+      <button class="tab" data-tab="digital">Digital & Canales</button>
+      <button class="tab" data-tab="estado">Gobierno & Empresas</button>
+    </div>
+
+    <div id="personas" class="tab-content active">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">💳</div>
+          <h3>Cuentas de Ahorro</h3>
+          <p>Apertura de cuentas de ahorro (incluyendo en agencias UOB – Única Oferta Bancaria). Depósitos a plazo fijo disponibles en zonas UOB.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏧</div>
+          <h3>Tarjeta Multired Débito</h3>
+          <p>Tarjeta de débito para retiros, compras, pagos y transferencias. Disponible para titulares de cuentas del BN.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💰</div>
+          <h3>Pagos de sueldos y pensiones</h3>
+          <p>Canal principal de pago de remuneraciones del sector público y pensiones. Consulta el cronograma de pagos en la web oficial.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Transferencias y Giros</h3>
+          <p>Transferencias interbancarias, a cuentas del mismo banco, giros en moneda nacional y extranjera, y recepción de fondos del exterior.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💱</div>
+          <h3>Cambio de moneda</h3>
+          <p>Compra y venta de dólares, euros y otras monedas en agencias autorizadas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h3>Recargas y pagos</h3>
+          <p>Recargas virtuales de celulares (Movistar, Claro, Bitel, Entel) y pago de tasas y servicios del Estado a través de Págalo.pe.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="creditos" class="tab-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3>Crédito Hipotecario</h3>
+          <p>Para trabajadores nombrados o contratados a plazo indeterminado del sector público que perciben sus ingresos en el BN. Mejora de vivienda propia.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3>Préstamo MultiRed Estudios</h3>
+          <p>Financiamiento para estudios dirigido a trabajadores y pensionistas del sector público con ingresos en el BN.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <h3>Compra de deuda</h3>
+          <p>Préstamo para compra de deuda de tarjeta de crédito. Disponible para trabajadores y pensionistas del sector público.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💳</div>
+          <h3>Préstamo Clásico MultiRed</h3>
+          <p>Préstamo personal para trabajadores y pensionistas del sector público que reciben sus ingresos en el Banco de la Nación.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>Seguros asociados</h3>
+          <p>Seguro de cuota protegida, protección de tarjetas, sepelio, oncológico y enfermedades graves. Opcionales al momento de solicitar productos.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏢</div>
+          <h3>Créditos a entidades públicas</h3>
+          <p>Líneas de crédito, préstamos y fideicomisos para gobiernos regionales, municipalidades y entidades del gobierno nacional.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="digital" class="tab-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📲</div>
+          <h3>App BN</h3>
+          <p>Consulta de saldos, transferencias, pagos de servicios, recargas y más. El 70 % de las operaciones del banco ya se realizan por esta vía.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3>Banca por Internet</h3>
+          <p>Operaciones desde la web del banco. Disponible para clientes con clave digital.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏧</div>
+          <h3>Cajeros Automáticos</h3>
+          <p>Más de 1.100 cajeros a nivel nacional para retiros, depósitos, transferencias y consultas 24/7.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏪</div>
+          <h3>Agentes BN / MultiRed</h3>
+          <p>Más de 11.000 agentes corresponsales propios + miles compartidos. Retiros, depósitos, pagos de tasas y servicios sin comisión en muchos casos.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚢</div>
+          <h3>PIAS (Itinerantes)</h3>
+          <p>Plataformas Itinerantes de Acción Social: buques y aeronaves que llevan servicios bancarios a comunidades amazónicas y del Titicaca.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📞</div>
+          <h3>Banca Telefónica</h3>
+          <p>Línea gratuita 0800-10700 · (01) 440 5305 · (01) 442 4470. Atención y consultas.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="estado" class="tab-content">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🏛️</div>
+          <h3>Cuentas para entidades</h3>
+          <p>Cuentas de ahorro y corrientes para sector público, proveedores del Estado, detracciones, Cafae, Núcleos Ejecutores, Juntas de Usuarios, etc.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>Págalo.pe</h3>
+          <p>Plataforma para pagar tasas, multas y servicios del Estado de forma online, desarrollada por el Banco de la Nación.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Fideicomisos</h3>
+          <p>Servicio de fideicomiso para gobiernos locales y regionales. Patrimonio autónomo para proyectos de inversión pública.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>SATM & Pagos masivos</h3>
+          <p>Sistema de Administración de Transmisiones Masivas y afiliación al pago de remuneraciones y pensiones.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💱</div>
+          <h3>Comercio exterior</h3>
+          <p>Cuando el MEF lo requiere, el BN actúa como agente financiero del Estado y atiende deuda pública externa y operaciones de comercio exterior.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>Corresponsalía</h3>
+          <p>Convenios de corresponsalía para que comercios y entidades brinden servicios bancarios básicos en representación del BN.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CANALES -->
+  <section id="canales">
+    <h2 class="section-title">Canales de atención</h2>
+    <p class="section-sub">El BN te atiende donde estés: físico, digital o itinerante.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3>Agencias y Oficinas Especiales</h3>
+        <p>Más de 550 puntos de atención. Horario general: L-V 8:15/8:30 a 17:00/17:30. Algunas con horario extendido o sábado.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏪</div>
+        <h3>Agentes Corresponsales</h3>
+        <p>11.000+ agentes propios + red compartida (KasNet y otros). Operaciones básicas sin necesidad de ir a una agencia.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📲</div>
+        <h3>App + Web + Cajeros</h3>
+        <p>La mayoría de operaciones ya no requieren ventanilla. Usa la App BN, Banca por Internet o cualquiera de los 1.100 cajeros.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENCIAS -->
+  <section id="agencias">
+    <h2 class="section-title">Ubica tu agencia</h2>
+    <p class="section-sub">
+      Busca por departamento o nombre. Datos de ejemplo de las principales. Para la lista completa y actualizada visita
+      <a href="https://www.bn.com.pe/canales-atencion/agencia-nivel-nacional.asp" target="_blank" style="color:var(--cyan)">bn.com.pe</a>.
+    </p>
+
+    <div class="locator">
+      <div class="search-bar">
+        <input type="text" id="agencySearch" placeholder="Buscar por nombre, distrito o dirección..." oninput="filterAgencies()">
+        <select id="deptFilter" onchange="filterAgencies()">
+          <option value="">Todos los departamentos</option>
+          <option>Lima</option>
+          <option>Arequipa</option>
+          <option>Cusco</option>
+          <option>La Libertad</option>
+          <option>Piura</option>
+          <option>Lambayeque</option>
+          <option>Cajamarca</option>
+          <option>Junín</option>
+          <option>Puno</option>
+          <option>Loreto</option>
+          <option>Ucayali</option>
+          <option>San Martín</option>
+          <option>Ancash</option>
+          <option>Ayacucho</option>
+          <option>Huánuco</option>
+          <option>Ica</option>
+          <option>Tacna</option>
+          <option>Amazonas</option>
+        </select>
+      </div>
+      <div class="agency-list" id="agencyList"></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO RÁPIDO -->
+  <section>
+    <h2 class="section-title">Contacto oficial</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">📞</div>
+        <h3>Central telefónica</h3>
+        <p>
+          Línea gratuita: <strong>0800-10700</strong><br>
+          Lima: (01) 440 5305 / (01) 442 4470<br>
+          Central: (01) 519 2000
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📍</div>
+        <h3>Sede Administrativa</h3>
+        <p>Av. Javier Prado Este 2499<br>San Borja, Lima<br>Horario: L-V 8:30 – 17:30</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Sitio oficial</h3>
+        <p>
+          <a href="https://www.bn.com.pe" target="_blank" style="color:var(--cyan)">www.bn.com.pe</a><br>
+          App BN disponible en App Store y Google Play<br>
+          Portal de transparencia y trámites en gob.pe
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Esta es una experiencia web independiente e informativa sobre el Banco de la Nación del Perú.<br>
+      No es el sitio oficial. Datos basados en información pública de bn.com.pe y gob.pe · 2026<br>
+      <a href="https://www.bn.com.pe" target="_blank">Ir al sitio oficial del Banco de la Nación</a>
+    </p>
+  </footer>
+
+  <!-- CHATBOT -->
+  <button class="chat-toggle" onclick="toggleChat()" title="Abrir asistente BN-AI">💬</button>
+
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <h3><span class="chat-status"></span> BN-AI · Asistente</h3>
+      <button onclick="toggleChat()" style="background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Escribe tu consulta..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="chat-send" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- HUMAN ADVISOR MODAL -->
+  <div class="modal-overlay" id="advisorModal">
+    <div class="modal">
+      <h3>Conectar con un asesor</h3>
+      <p>Tu consulta requiere atención personalizada. Completa el formulario y un asesor del Banco de la Nación se pondrá en contacto (simulación educativa).</p>
+      <input type="text" id="advName" placeholder="Tu nombre completo">
+      <input type="tel" id="advPhone" placeholder="Teléfono / WhatsApp">
+      <input type="email" id="advEmail" placeholder="Correo electrónico">
+      <textarea id="advMsg" placeholder="Describe tu consulta..."></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeAdvisor()">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitAdvisor()">Enviar solicitud</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ========== AGENCIES DATA (sample of major ones) ==========
+  const agencies = [
+    { name: "Sede Central / Javier Prado", dept: "Lima", dist: "San Borja", addr: "Av. Javier Prado Este 2499", status: "Operativa" },
+    { name: "Agencia Plaza Pizarro", dept: "Lima", dist: "Cercado de Lima", addr: "Jirón de la Unión 170", status: "Operativa" },
+    { name: "Agencia 28 de Julio", dept: "Lima", dist: "Cercado de Lima", addr: "Av. 28 de Julio 932", status: "Operativa" },
+    { name: "Agencia Comas 1", dept: "Lima", dist: "Comas", addr: "Av. Túpac Amaru 5697", status: "Operativa" },
+    { name: "Agencia Comas 2", dept: "Lima", dist: "Comas", addr: "Av. José de la Torre Ugarte 418", status: "Operativa" },
+    { name: "Agencia Comas 3", dept: "Lima", dist: "Comas", addr: "Av. Túpac Amaru 5057", status: "Operativa" },
+    { name: "Agencia Puente Piedra", dept: "Lima", dist: "Puente Piedra", addr: "Av. Puente Piedra 180 (Km 31)", status: "Operativa" },
+    { name: "Agencia Villa El Salvador", dept: "Lima", dist: "Villa El Salvador", addr: "Sector 02 Grupo 15 Mz M Lote 06", status: "Operativa" },
+    { name: "Agencia Trujillo", dept: "La Libertad", dist: "Trujillo", addr: "Jr. Diego de Almagro 297", status: "Operativa" },
+    { name: "Agencia Arequipa", dept: "Arequipa", dist: "Arequipa", addr: "Centro de la ciudad (consultar oficial)", status: "Operativa" },
+    { name: "Agencia Cusco", dept: "Cusco", dist: "Cusco", addr: "Centro histórico (consultar oficial)", status: "Operativa" },
+    { name: "Agencia Piura", dept: "Piura", dist: "Piura", addr: "Centro de Piura", status: "Operativa" },
+    { name: "Agencia Sullana", dept: "Piura", dist: "Sullana", addr: "Calle San Martín 500", status: "Operativa" },
+    { name: "Agencia Chiclayo", dept: "Lambayeque", dist: "Chiclayo", addr: "Centro de Chiclayo", status: "Operativa" },
+    { name: "Agencia Cajamarca", dept: "Cajamarca", dist: "Cajamarca", addr: "Jr. Pisagua 552", status: "Operativa" },
+    { name: "Agencia Chota", dept: "Cajamarca", dist: "Chota", addr: "Jr. Mariscal Castilla 424-436", status: "Operativa" },
+    { name: "Agencia Huánuco", dept: "Huánuco", dist: "Huánuco", addr: "Jr. Mayro 495", status: "Operativa" },
+    { name: "Agencia Huancayo / Junín", dept: "Junín", dist: "Huancayo", addr: "Centro de Huancayo", status: "Operativa" },
+    { name: "Agencia Satipo", dept: "Junín", dist: "Satipo", addr: "Jr. Francisco Irazola 625", status: "Operativa" },
+    { name: "Agencia Ayacucho", dept: "Ayacucho", dist: "Huamanga", addr: "Jr. 28 de Julio 167", status: "Operativa" },
+    { name: "Agencia Juliaca", dept: "Puno", dist: "Juliaca", addr: "Jr. 9 de Diciembre 270-274", status: "Operativa" },
+    { name: "Agencia Ilave", dept: "Puno", dist: "El Collao", addr: "Jr. Independencia 206", status: "Operativa" },
+    { name: "Agencia Iquitos", dept: "Loreto", dist: "Iquitos", addr: "Calle La Condamine 488", status: "Operativa" },
+    { name: "Agencia Pucallpa", dept: "Ucayali", dist: "Callería", addr: "Jr. Tacna 561", status: "Operativa" },
+    { name: "Agencia Bagua Chica", dept: "Amazonas", dist: "Bagua", addr: "Jirón 28 de Julio 501", status: "Operativa" },
+    { name: "Agencia Imaza - Chiriaco", dept: "Amazonas", dist: "Imaza", addr: "Av. Principal y Jr. Junín Mz 8 Lt 14", status: "Operativa" },
+    { name: "Agencia Carhuaz", dept: "Ancash", dist: "Carhuaz", addr: "Av. La Merced 633", status: "Operativa" },
+    { name: "Agencia Tacna", dept: "Tacna", dist: "Tacna", addr: "Centro de Tacna", status: "Operativa" },
+    { name: "Agencia Ica", dept: "Ica", dist: "Ica", addr: "Centro de Ica", status: "Operativa" },
+  ];
+
+  function renderAgencies(list) {
+    const container = document.getElementById('agencyList');
+    if (!list.length) {
+      container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:2rem">No se encontraron agencias con ese criterio. Prueba otro departamento o visita bn.com.pe para la lista completa.</p>';
+      return;
+    }
+    container.innerHTML = list.map(a => `
+      <div class="agency-item">
+        <div>
+          <h4>${a.name}</h4>
+          <p>${a.dist}, ${a.dept} · ${a.addr}</p>
+        </div>
+        <span class="badge">${a.status}</span>
+      </div>
+    `).join('');
+  }
+
+  function filterAgencies() {
+    const q = document.getElementById('agencySearch').value.toLowerCase();
+    const dept = document.getElementById('deptFilter').value;
+    const filtered = agencies.filter(a => {
+      const matchDept = !dept || a.dept === dept;
+      const matchQ = !q || a.name.toLowerCase().includes(q) || a.dist.toLowerCase().includes(q) || a.addr.toLowerCase().includes(q) || a.dept.toLowerCase().includes(q);
+      return matchDept && matchQ;
+    });
+    renderAgencies(filtered);
+  }
+
+  // ========== TABS ==========
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ========== CHATBOT ==========
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  let chatOpen = false;
+
+  const knowledge = [
+    {
+      keys: ['hola', 'buenos', 'buenas', 'saludos', 'hey'],
+      answer: '¡Hola! Soy BN-AI, el asistente del Banco de la Nación. Puedo ayudarte con información sobre cuentas, créditos, Multired, agencias, pagos de pensiones, App BN y más. ¿En qué te ayudo?'
+    },
+    {
+      keys: ['cuenta', 'ahorro', 'abrir cuenta', 'cuenta de ahorro'],
+      answer: 'Puedes abrir una <strong>Cuenta de Ahorros</strong> en el BN (especialmente útil en agencias UOB – Única Oferta Bancaria). También existen cuentas de ahorro para el sector público y para empresas privadas con convenio. Recomendamos acercarte a una agencia o usar la App BN si ya eres cliente. ¿Quieres saber sobre requisitos o ubicaciones?'
+    },
+    {
+      keys: ['multired', 'tarjeta', 'débito', 'debito'],
+      answer: 'La <strong>Tarjeta Multired Débito</strong> te permite retirar efectivo, comprar, pagar servicios y transferir. Se asocia a tu cuenta de ahorros o corriente del BN. Puedes solicitarla en agencia. También existen seguros de protección de tarjeta opcionales.'
+    },
+    {
+      keys: ['crédito', 'credito', 'préstamo', 'prestamo', 'hipotecario', 'estudios'],
+      answer: 'El BN ofrece varios créditos principalmente orientados a trabajadores y pensionistas del sector público que perciben ingresos en el banco:<br>• Préstamo Clásico MultiRed<br>• Préstamo MultiRed para Estudios<br>• Compra de deuda de tarjeta de crédito<br>• Crédito Hipotecario (mejora de vivienda)<br>También hay líneas para entidades públicas. ¿Sobre cuál quieres más detalle?'
+    },
+    {
+      keys: ['pensión', 'pension', 'jubilado', 'remuneración', 'sueldo', 'pago'],
+      answer: 'El BN es el principal canal de pago de <strong>remuneraciones del sector público y pensiones</strong>. Puedes consultar el cronograma de pagos en la web oficial o App BN. Los pagos se acreditan en tu cuenta del banco. En caso de huelgas o restricciones, los canales digitales y cajeros suelen seguir operando.'
+    },
+    {
+      keys: ['agencia', 'sucursal', 'oficina', 'ubicación', 'donde', 'dónde', 'horario'],
+      answer: 'Hay más de <strong>550 agencias</strong> a nivel nacional. Usa el buscador de esta página (sección “Ubica tu agencia”) o ve a bn.com.pe → Canales de atención. Horario típico: lunes a viernes de 8:15/8:30 a 17:00/17:30. Algunas atienden sábados. ¿En qué departamento buscas?'
+    },
+    {
+      keys: ['app', 'aplicación', 'banca por internet', 'digital', 'celular'],
+      answer: 'La <strong>App BN</strong> permite consultar saldos, transferir, pagar servicios y más. El 70 % de las operaciones del banco ya se hacen por la App. También existe Banca por Internet. Descárgala desde App Store o Google Play. Necesitas tener una cuenta y clave digital.'
+    },
+    {
+      keys: ['cajero', 'atm', 'agente', 'corresponsal'],
+      answer: 'El BN cuenta con más de <strong>1.100 cajeros automáticos</strong> y más de <strong>11.000 agentes corresponsales</strong> (propios + compartidos como KasNet). En los agentes puedes retirar, depositar y pagar tasas/servicios. Muchas operaciones no tienen comisión.'
+    },
+    {
+      keys: ['giro', 'transferencia', 'enviar dinero', 'telegiro'],
+      answer: 'Puedes realizar <strong>transferencias</strong> entre cuentas del BN, interbancarias, giros en moneda nacional y extranjera, y recibir fondos del exterior. También existen telegiros. Consulta condiciones y tarifas en agencia o App.'
+    },
+    {
+      keys: ['pias', 'itinerante', 'amazonia', 'amazonía', 'remoto'],
+      answer: 'Las <strong>Plataformas Itinerantes de Acción Social (PIAS)</strong> son buques y aeronaves que llevan servicios del Estado (incluyendo del BN) a comunidades remotas de la Amazonía y el Lago Titicaca. En 2025 atendieron más de 79 mil operaciones.'
+    },
+    {
+      keys: ['contacto', 'teléfono', 'telefono', 'llamar', 'central'],
+      answer: 'Puedes contactar al BN por:<br>• Línea gratuita: <strong>0800-10700</strong><br>• Lima: (01) 440 5305 / (01) 442 4470<br>• Central: (01) 519 2000<br>Sede: Av. Javier Prado Este 2499, San Borja.'
+    },
+    {
+      keys: ['pagalo', 'págalo', 'tasas', 'multa', 'sunat'],
+      answer: '<strong>Págalo.pe</strong> es la plataforma del Banco de la Nación para pagar tasas, multas y servicios del Estado de forma online. También puedes pagar en agencias y agentes BN.'
+    },
+    {
+      keys: ['uob', 'única oferta', 'unica oferta'],
+      answer: 'Las agencias <strong>UOB (Única Oferta Bancaria)</strong> están en distritos donde el BN es prácticamente la única entidad bancaria. Allí se ofrecen cuentas de ahorro, corriente y depósitos a plazo a personas naturales y jurídicas de la zona.'
+    },
+    {
+      keys: ['seguro', 'seguros'],
+      answer: 'El BN ofrece seguros opcionales asociados a sus productos: cuota protegida para préstamos, protección de tarjetas, sepelio, oncológico y enfermedades graves. Consulta condiciones y afiliación en agencia.'
+    },
+    {
+      keys: ['reclamo', 'queja', 'problema', 'falla'],
+      answer: 'Puedes presentar reclamos o quejas a través de los canales oficiales del BN (web, agencia o teléfono). También existe el Libro de Reclamaciones. Si es un problema técnico de la App o sistemas, reporta con el mayor detalle posible.'
+    }
+  ];
+
+  function addMsg(text, type = 'bot') {
+    const div = document.createElement('div');
+    div.className = `msg ${type}`;
+    div.innerHTML = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function addQuickReplies(replies) {
+    const container = document.createElement('div');
+    container.className = 'quick-replies';
+    replies.forEach(r => {
+      const btn = document.createElement('button');
+      btn.className = 'quick-btn';
+      btn.textContent = r;
+      btn.onclick = () => {
+        chatInput.value = r;
+        sendMessage();
+      };
+      container.appendChild(btn);
+    });
+    chatMessages.appendChild(container);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function getAnswer(q) {
+    const lower = q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    for (const item of knowledge) {
+      if (item.keys.some(k => lower.includes(k.normalize('NFD').replace(/[\u0300-\u036f]/g, '')))) {
+        return item.answer;
+      }
+    }
+    return null;
+  }
+
+  function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    chatInput.value = '';
+
+    setTimeout(() => {
+      const answer = getAnswer(text);
+      if (answer) {
+        addMsg(answer);
+        addQuickReplies(['Agencias', 'Créditos', 'App BN', 'Contacto', 'Hablar con asesor']);
+      } else {
+        addMsg('No tengo información suficiente para responder con precisión esa consulta. ¿Quieres que te conecte con un <strong>asesor humano</strong> del Banco de la Nación?');
+        addQuickReplies(['Sí, conectar con asesor', 'Preguntar otra cosa', 'Ver teléfonos de contacto']);
+      }
+    }, 450);
+  }
+
+  // Handle special quick replies
+  document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('quick-btn')) {
+      const t = e.target.textContent.toLowerCase();
+      if (t.includes('asesor') || t.includes('sí, conectar')) {
+        openAdvisor();
+      }
+    }
+  });
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+    if (chatOpen && chatMessages.children.length === 0) {
+      addMsg('¡Hola! Soy <strong>BN-AI</strong>, tu asistente del Banco de la Nación. Pregúntame sobre servicios, créditos, agencias, App, pagos de pensiones o cualquier duda. Si no puedo responder, te conecto con un asesor humano.');
+      addQuickReplies(['Abrir cuenta', 'Créditos MultiRed', 'Ubicar agencia', 'App BN', 'Teléfonos']);
+    }
+  }
+
+  function openChat() {
+    if (!chatOpen) toggleChat();
+  }
+
+  function openAdvisor() {
+    document.getElementById('advisorModal').classList.add('show');
+  }
+  function closeAdvisor() {
+    document.getElementById('advisorModal').classList.remove('show');
+  }
+  function submitAdvisor() {
+    const name = document.getElementById('advName').value.trim();
+    if (!name) { alert('Por favor ingresa tu nombre'); return; }
+    closeAdvisor();
+    addMsg(`Gracias ${name}. Tu solicitud ha sido registrada (simulación). Un asesor se pondrá en contacto a la brevedad. También puedes llamar a la línea gratuita <strong>0800-10700</strong> o a (01) 440 5305.`, 'bot');
+    addMsg('Recuerda que esta es una experiencia educativa. Para atención real usa los canales oficiales del Banco de la Nación.', 'system');
+  }
+
+  // Init
+  renderAgencies(agencies);
+</script>
+</body>
+</html>
